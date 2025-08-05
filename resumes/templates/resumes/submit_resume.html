@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Submit Resume</title></head>
+<body>
+    <h2>Submit Resume</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit</button>
+    </form>
+    <a href="{% url 'resume_list' %}">View Submitted Resumes</a>
+</body>
+</html>

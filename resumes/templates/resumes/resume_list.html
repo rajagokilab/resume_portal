@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>Resumes</title></head>
+<body>
+    <h2>Submitted Resumes</h2>
+    <a href="{% url 'submit_resume' %}">Submit New Resume</a>
+    <ul>
+    {% for resume in resumes %}
+        <li>
+            {{ resume.name }} - {{ resume.position }} <br>
+            <a href="{{ resume.resume_file.url }}">Download Resume</a>
+        </li>
+    {% empty %}
+        <li>No resumes submitted yet.</li>
+    {% endfor %}
+    </ul>
+</body>
+</html>
